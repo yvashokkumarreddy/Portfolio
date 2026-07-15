@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --c-base: 10 14 23;
+  --c-surface: 16 21 31;
+  --c-edge: 30 37 48;
+  --c-ink: 231 234 240;
+  --c-muted: 148 156 175;
+  --c-amber: 242 184 75;
+  --c-mint: 94 230 194;
+}
+
+html.light {
+  --c-base: 247 245 240;
+  --c-surface: 255 255 255;
+  --c-edge: 222 217 204;
+  --c-ink: 26 27 22;
+  --c-muted: 90 94 82;
+  --c-amber: 176 108 8;
+  --c-mint: 15 130 104;
+}
+
+* { scroll-behavior: smooth; }
+
+html, body, #root { height: 100%; }
+
+body {
+  @apply bg-base text-ink font-body antialiased transition-colors duration-300;
+}
+
+::selection { background: #F2B84B; color: #0A0E17; }
+
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { @apply bg-edge; border-radius: 999px; }
+
+.container-x { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+
+.eyebrow {
+  @apply font-mono text-xs uppercase tracking-[0.2em] text-amber inline-flex items-center gap-2;
+}
+
+.section-pad { @apply py-20 sm:py-28; }
+
+.card-surface {
+  @apply rounded-2xl border border-edge bg-surface/60 backdrop-blur-sm;
+}
+html.light .card-surface {
+  @apply bg-surface/90 shadow-sm;
+}
+
+.focus-ring {
+  @apply outline-none focus-visible:ring-2 focus-visible:ring-amber focus-visible:ring-offset-2 focus-visible:ring-offset-base;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.custom-cursor {
+  @apply pointer-events-none fixed z-[999] rounded-full border border-amber mix-blend-difference;
+  transition: transform 0.12s ease-out, width 0.2s, height 0.2s;
+}
