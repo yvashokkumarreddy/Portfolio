@@ -9,7 +9,7 @@ const COMMANDS = [
   { label: 'Go to Skills', path: '/skills' },
   { label: 'Go to Experience', path: '/experience' },
   { label: 'Go to Projects', path: '/projects' },
-  { label: 'Go to Certifications', path: '/certifications' },
+  // { label: 'Go to Certifications', path: '/certifications' },
   { label: 'Go to Resume', path: '/resume' },
   { label: 'Go to Contact', path: '/contact' },
 ];

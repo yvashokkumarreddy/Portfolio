@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
 
 const STATS = [
-  { label: 'REST API Endpoints Built', value: 10, suffix: '+' },
+  { label: 'REST API Endpoints Built', value: 250, suffix: '+' },
   { label: 'Projects Shipped', value: 3, suffix: '' },
   { label: 'Months Hands-On Internship', value: 6, suffix: '' },
   { label: 'Core Technologies', value: 12, suffix: '+' },

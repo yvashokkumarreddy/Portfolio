@@ -18,9 +18,7 @@ export default function ResumeContent() {
           <Button as="a" href="/resume.pdf" target="_blank" variant="secondary" icon={<Eye size={16} />}>
             Preview
           </Button>
-          <span className="self-center">
-            <PlaceholderFlag text="PLACEHOLDER — add your resume file to /public/resume.pdf" />
-          </span>
+          
         </div>
 
         <div className="grid gap-8 lg:grid-cols-2">

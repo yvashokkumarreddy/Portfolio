@@ -80,8 +80,7 @@ export default function AboutContent() {
           <div className="card-surface p-6">
             <h4 className="font-mono text-xs uppercase tracking-widest text-mint mb-2">Interests</h4>
             <p className="text-ink">
-              PLACEHOLDER — add a line about interests outside work (open source, DSA practice, etc.){' '}
-              <PlaceholderFlag text="PLACEHOLDER" />
+              I enjoy exploring new technologies, building real-world applications, solving problems, and continuously improving my development skills.
             </p>
           </div>
         </div>

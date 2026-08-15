@@ -36,7 +36,8 @@ export default function ProjectModal({ project, onClose }: { project: Project | 
               <X size={16} />
             </button>
             <p className="font-mono text-xs text-muted">
-              gallery placeholder {slide + 1}/{slides}
+              <img src={project.projectImgs[slide]} alt={`${project.name} screenshot ${slide + 1}`} className="max-h-full max-w-full object-contain" />
+              {/* gallery placeholder {slide + 1}/{slides} */}
             </p>
             <button
               onClick={() => setSlide((s) => (s - 1 + slides) % slides)}

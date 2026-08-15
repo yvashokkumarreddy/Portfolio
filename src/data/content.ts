@@ -17,8 +17,8 @@ export const personal = {
   tagline: 'I build reliable APIs and clean, fast web applications.',
   email: 'venkataashokkumarreddy.y@gmail.com',
   phone: '+91 8179337134',
-  location: 'Bengaluru, India',
-  availability: 'Open to Software Engineering roles',
+  location: 'Bengaluru, Karnataka, India',
+  availability: 'Open to full-time Software Engineering and Full Stack Developer roles,',
   resumeFileName: 'PLACEHOLDER — add your real resume PDF to /public/resume.pdf',
 };
 
@@ -139,11 +139,28 @@ export const experience: ExperienceItem[] = [
     ],
     tech: ['Node.js', 'Express.js', 'PostgreSQL', 'Git', 'Bitbucket'],
   },
+  {
+  role: 'Software Developer',
+  company: 'Kajkarma',
+  period: 'May 2026 – Present',
+  summary:
+    'Started in QA and software testing, gaining hands-on experience with product workflows and quality assurance, with a planned transition into full-stack development.',
+  responsibilities: [
+    'Performed functional and feature testing for production applications.',
+    'Identified, documented, and tracked bugs across application modules.',
+    'Worked closely with developers to verify fixes and ensure feature quality.',
+    'Gained hands-on experience with application workflows and real-world product development.',
+    'Transitioning into full-stack development, contributing to frontend and backend development.',
+  ],
+  tech: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Git'],
+},
 ];
 
 export interface Project {
   slug: string;
   name: string;
+  imgUrl: string;
+  projectImgs: string[] ;
   tagline: string;
   description: string;
   features: string[];
@@ -159,6 +176,8 @@ export const projects: Project[] = [
   {
     slug: 'grozaar',
     name: 'GroZaar',
+    imgUrl: '/projects/grozaar.png',
+    projectImgs: ['/projects/grozaar.png', '/projects/grozaar-2.png', '/projects/grozaar-3.png'],
     tagline: 'E-commerce backend with secure authentication',
     description:
       'An ecommerce web application backend built to handle product data, user accounts, and secure checkout-adjacent flows. Focused on clean REST API structure and JWT-based authentication.',
@@ -172,13 +191,15 @@ export const projects: Project[] = [
       'Structured REST endpoints to stay predictable and consistent as the resource list grew.',
     ],
     tech: ['Node.js', 'Express.js', 'MongoDB', 'JWT', 'REST API'],
-    liveUrl: 'PLACEHOLDER — live demo link',
+    liveUrl: 'https://grozaar.vercel.app/',
     githubUrl: 'PLACEHOLDER — GitHub repo link',
     stats: [{ label: 'API Endpoints', value: '10+' }],
   },
   {
     slug: 'isopennow',
     name: 'IsOpenNow',
+    imgUrl: '/projects/isopennow.png',
+    projectImgs: ['/projects/isopennow.png', '/projects/isopennow-2.png'],
     tagline: 'Real-time, community-driven shop availability map',
     description:
       'A MERN stack application that shows whether nearby shops are currently open, using community-submitted updates plotted on an interactive map — solving the everyday problem of not knowing a shop\'s real hours.',
@@ -192,13 +213,15 @@ export const projects: Project[] = [
       'Balanced map performance with a real-time-feeling update experience.',
     ],
     tech: ['MongoDB', 'Express.js', 'React.js', 'Node.js'],
-    liveUrl: 'PLACEHOLDER — live demo link',
+    liveUrl: 'https://isopennow.vercel.app/',
     githubUrl: 'PLACEHOLDER — GitHub repo link',
     stats: [{ label: 'Stack', value: 'MERN' }],
   },
   {
     slug: 'traintrack360',
     name: 'TrainTrack360',
+    imgUrl: '/projects/traintrack360.png',
+    projectImgs: ['/projects/traintrack360.png', '/projects/traintrack360-2.png', '/projects/traintrack360-3.png'],
     tagline: 'PLACEHOLDER — one-line project description',
     description:
       'PLACEHOLDER — this project was named in your brief but is not described in your resume. Add a short description of what TrainTrack360 does, who it is for, and what problem it solves.',
@@ -209,17 +232,7 @@ export const projects: Project[] = [
     githubUrl: 'PLACEHOLDER',
     isPlaceholder: true,
   },
-  {
-    slug: 'carat-logic-inventory',
-    name: 'Carat Logic Inventory',
-    tagline: 'Enterprise inventory management experience',
-    description:
-      'PLACEHOLDER — described per your instruction as enterprise inventory experience without exposing confidential details. Add a general, non-confidential summary: the type of business problem it addressed (e.g. stock tracking, order flow, reporting) and your role, without naming proprietary business logic, client names, or internal data.',
-    features: ['PLACEHOLDER — general, non-confidential feature 1', 'PLACEHOLDER — general, non-confidential feature 2'],
-    challenges: ['PLACEHOLDER — a general technical challenge, phrased without confidential detail'],
-    tech: ['PLACEHOLDER — public-safe tech stack mention'],
-    isPlaceholder: true,
-  },
+  
 ];
 
 export const testimonials = [
@@ -233,15 +246,19 @@ export const testimonials = [
 export const faqs = [
   {
     q: 'What kind of role are you looking for?',
-    a: `${personal.availability}. PLACEHOLDER — add specifics: full-time / internship, remote / hybrid / onsite, and preferred locations.`,
+    a: `${personal.availability}. preferably in Bengaluru. Interested in backend and full-stack development opportunities with a focus on building scalable, real-world applications.`,
   },
   {
     q: 'What do you enjoy building most?',
     a: 'Backend systems and APIs — designing clean, predictable endpoints and getting the data layer right — while staying comfortable building the React UI on top.',
   },
   {
-    q: 'Are you open to freelance or contract work?',
-    a: 'PLACEHOLDER — state your availability for freelance/contract work.',
+    q: 'Do you have professional experience?',
+    a: 'Yes, I have professional experience in software development and QA, including backend development, API development, testing, and team-based product development.',
+  },
+  {
+    q: 'Are you open to relocation?',
+    a: 'Yes, I am open to opportunities in Bengaluru and  other locations as well, depending on the role and company.',
   },
 ];
 

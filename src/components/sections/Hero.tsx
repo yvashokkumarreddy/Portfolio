@@ -57,6 +57,7 @@ export default function Hero() {
           >
             Building reliable
             <br />
+            {/* &gt; {typed} */}
             <span className="bg-gradient-to-r from-amber to-mint bg-clip-text text-transparent">
               backend systems
             </span>{' '}
@@ -67,7 +68,8 @@ export default function Hero() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.25 }}
-            className="mt-5 h-6 font-mono text-sm text-muted sm:text-base"
+            // className="mt-5 h-6 font-mono text-sm text-muted text-ink sm:text-base"
+            className="font-display text-2xl font-semibold leading-[1.1] tracking-tight text-ink sm:text-2xl lg:text-2xl"
           >
             &gt; {typed}
             <span className="animate-blink">_</span>

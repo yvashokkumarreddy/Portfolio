@@ -10,7 +10,7 @@ const NAV = [
   { label: 'Skills', path: '/skills' },
   { label: 'Experience', path: '/experience' },
   { label: 'Projects', path: '/projects' },
-  { label: 'Certifications', path: '/certifications' },
+  // { label: 'Certifications', path: '/certifications' },
   { label: 'Resume', path: '/resume' },
   { label: 'Contact', path: '/contact' },
 ];
