@@ -7,6 +7,7 @@ import Button from '../ui/Button';
 import PlaceholderFlag from '../ui/PlaceholderFlag';
 import { personal, socials } from '../../data/content';
 import type { ContactFormData, SubmitStatus } from '../../types';
+import emailjs from '@emailjs/browser';
 
 const iconMap = { github: GithubIcon, linkedin: LinkedinIcon, mail: Mail, twitter: Mail };
 
@@ -24,20 +25,38 @@ export default function ContactContent() {
     return Object.keys(e).length === 0;
   };
 
-  const handleSubmit = async (evt: React.FormEvent) => {
-    evt.preventDefault();
-    if (!validate()) return;
-    setStatus('submitting');
-    try {
-      // PLACEHOLDER: wire this up to your real backend / form service
-      // (e.g. Formspree, EmailJS, or your own API endpoint).
-      await new Promise((resolve) => setTimeout(resolve, 900));
-      setStatus('success');
-      setForm({ name: '', email: '', message: '' });
-    } catch {
-      setStatus('error');
-    }
-  };
+
+
+const handleSubmit = async (evt: React.FormEvent) => {
+  evt.preventDefault();
+
+  if (!validate()) return;
+
+  setStatus('submitting');
+
+  try {
+    await emailjs.send(
+      'service_vs6qqc5',
+      'template_yc1j1k1',
+      {
+        name: form.name,
+        email: form.email,
+        message: form.message,
+      },
+      'vYpeETy8Sf4tD_5bx'
+    );
+
+    setStatus('success');
+    setForm({
+      name: '',
+      email: '',
+      message: '',
+    });
+  } catch (error) {
+    console.error('Email sending failed:', error);
+    setStatus('error');
+  }
+};
 
   return (
     <div className="section-pad">

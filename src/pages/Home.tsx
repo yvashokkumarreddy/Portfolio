@@ -12,6 +12,11 @@ import Button from '../components/ui/Button';
 import { projects, type Project } from '../data/content';
 import { useDocumentHead } from '../hooks/useDocumentHead';
 import { useState } from 'react';
+import AboutContent from '../components/sections/AboutContent';
+import SkillsContent from '../components/sections/SkillsContent';
+import ExperienceContent from '../components/sections/ExperienceContent';
+import CertificationsContent from '../components/sections/CertificationsContent';
+import ResumeContent from '../components/sections/ResumeContent';
 
 export default function Home() {
   useDocumentHead(
@@ -42,8 +47,19 @@ export default function Home() {
           </div>
         </div>
       </div>
-
-      <TestimonialsContent />
+      <hr className="border-y border-edge bg-surface/30" />
+      <AboutContent />
+      <hr className="border-y border-edge bg-surface/30" />
+      <SkillsContent />
+      <hr className="border-y border-edge bg-surface/30" />
+      <ExperienceContent />
+      {/* <hr className="border-y border-edge bg-surface/30" />
+      <CertificationsContent /> */}
+      <hr className="border-y border-edge bg-surface/30" />
+      <ResumeContent   />
+      {/* <hr className="border-y border-edge bg-surface/30" />
+      <TestimonialsContent /> */}
+      <hr className="border-y border-edge bg-surface/30" />
       <FAQContent />
 
       <div className="section-pad text-center">

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://PLACEHOLDER-your-domain.com/sitemap.xml
+Sitemap: https://buildwithashok.vercel.app//sitemap.xml

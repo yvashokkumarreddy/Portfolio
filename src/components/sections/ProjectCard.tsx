@@ -4,6 +4,7 @@ import { GithubIcon } from '../ui/BrandIcons';
 import type { Project } from '../../data/content';
 import Badge from '../ui/Badge';
 import PlaceholderFlag from '../ui/PlaceholderFlag';
+// import grozaar from '../../../public/projects/grozaar.png'
 
 export default function ProjectCard({ project, onOpen, index }: { project: Project; onOpen: () => void; index: number }) {
   return (
@@ -16,8 +17,7 @@ export default function ProjectCard({ project, onOpen, index }: { project: Proje
     >
       <div className="relative flex aspect-video items-center justify-center border-b border-edge bg-gradient-to-br from-surface to-base">
         <div className="text-center">
-          <p className="font-mono text-xs text-muted">screenshot placeholder</p>
-          <p className="font-mono text-[10px] text-amber mt-1">add /public/projects/{project.slug}.png</p>
+          <img src={project.imgUrl} />
         </div>
         {project.isPlaceholder && (
           <span className="absolute top-3 left-3">
