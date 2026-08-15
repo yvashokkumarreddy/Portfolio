@@ -2,7 +2,7 @@ import { Download, Eye } from 'lucide-react';
 import SectionHeading from '../ui/SectionHeading';
 import Button from '../ui/Button';
 import Badge from '../ui/Badge';
-import PlaceholderFlag from '../ui/PlaceholderFlag';
+// import PlaceholderFlag from '../ui/PlaceholderFlag';
 import { skills, experience, education } from '../../data/content';
 
 export default function ResumeContent() {
