@@ -1,7 +1,6 @@
-import { motion } from 'framer-motion';
+﻿import { motion } from 'framer-motion';
 import { Quote } from 'lucide-react';
 import SectionHeading from '../ui/SectionHeading';
-import PlaceholderFlag from '../ui/PlaceholderFlag';
 import { testimonials } from '../../data/content';
 
 export default function TestimonialsContent() {
@@ -11,7 +10,7 @@ export default function TestimonialsContent() {
         <SectionHeading
           endpoint="GET /testimonials"
           title="What people say"
-          description="PLACEHOLDER — this section will feel a lot stronger once you add 1–3 real quotes from a manager, mentor, or teammate."
+          description="Feedback from colleagues and collaborators will be added when approved quotes are available."
         />
         <div className="grid gap-6 sm:grid-cols-2">
           {testimonials.map((t, i) => (
@@ -25,7 +24,7 @@ export default function TestimonialsContent() {
             >
               <Quote size={20} className="text-amber mb-3" />
               <p className="text-ink/90 leading-relaxed mb-4">
-                {t.quote} <PlaceholderFlag text={t.quote} />
+                {t.quote}
               </p>
               <p className="font-mono text-xs text-muted">
                 {t.author} &middot; {t.role}
@@ -37,3 +36,4 @@ export default function TestimonialsContent() {
     </div>
   );
 }
+

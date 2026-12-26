@@ -2,16 +2,15 @@ import { useEffect, useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
 
 const STATS = [
-  { label: 'REST API Endpoints Built', value: 250, suffix: '+' },
-  { label: 'Projects Shipped', value: 3, suffix: '' },
-  { label: 'Months Hands-On Internship', value: 6, suffix: '' },
-  { label: 'Core Technologies', value: 12, suffix: '+' },
+  { label: 'REST APIs Developed', value: 10, suffix: '+' },
+  { label: 'Featured Projects', value: 3, suffix: '' },
+  { label: 'Months Backend Internship', value: 6, suffix: '' },
 ];
 
 function Counter({ value, suffix }: { value: number; suffix: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true });
-  const [display, setDisplay] = useState(0);
+  const [display, setDisplay] = useState(value);
 
   useEffect(() => {
     if (!inView) return;
@@ -42,7 +41,7 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
 export default function AchievementCounters() {
   return (
     <div className="border-y border-edge bg-surface/30">
-      <div className="container-x grid grid-cols-2 gap-8 py-14 sm:grid-cols-4">
+      <div className="container-x grid grid-cols-1 gap-8 py-12 sm:grid-cols-3">
         {STATS.map((s, i) => (
           <motion.div
             key={s.label}

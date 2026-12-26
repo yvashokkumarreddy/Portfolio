@@ -1,7 +1,6 @@
 import { motion } from 'framer-motion';
 import { GraduationCap, Briefcase, Sparkles } from 'lucide-react';
 import SectionHeading from '../ui/SectionHeading';
-import PlaceholderFlag from '../ui/PlaceholderFlag';
 import { summary, education, experience, personal } from '../../data/content';
 
 export default function AboutContent() {
@@ -20,7 +19,10 @@ export default function AboutContent() {
       period: e.period,
       detail: e.summary,
     })),
-  ];
+  ].sort((a, b) => {
+    const endYear = (period: string) => /Present/.test(period) ? 9999 : Number(period.match(/\d{4}(?!.*\d{4})/)?.[0] ?? 0);
+    return endYear(b.period) - endYear(a.period);
+  });
 
   return (
     <div className="section-pad">
@@ -59,11 +61,11 @@ export default function AboutContent() {
                 {item.type === 'education' ? <GraduationCap size={13} /> : <Briefcase size={13} />}
               </span>
               <p className="font-mono text-xs text-muted mb-1">
-                {item.period} <PlaceholderFlag text={item.period} />
+                {item.period}
               </p>
               <h4 className="font-display text-lg font-semibold text-ink">{item.title}</h4>
               <p className="text-sm text-amber mb-1">
-                {item.org} <PlaceholderFlag text={item.org} />
+                {item.org}
               </p>
               <p className="text-sm text-muted leading-relaxed max-w-2xl">{item.detail}</p>
             </motion.div>
@@ -74,8 +76,9 @@ export default function AboutContent() {
           <div className="card-surface p-6">
             <h4 className="font-mono text-xs uppercase tracking-widest text-mint mb-2">Location</h4>
             <p className="text-ink">
-              {personal.location} <PlaceholderFlag text={personal.location} />
+              {personal.location}
             </p>
+            <p className="mt-2 text-sm text-muted">{personal.relocation}</p>
           </div>
           <div className="card-surface p-6">
             <h4 className="font-mono text-xs uppercase tracking-widest text-mint mb-2">Interests</h4>

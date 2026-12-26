@@ -1,16 +1,17 @@
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { Search } from 'lucide-react';
 import SectionHeading from '../ui/SectionHeading';
 import ProjectCard from './ProjectCard';
 import ProjectModal from './ProjectModal';
 import { projects, type Project } from '../../data/content';
 
-const ALL_TECH = Array.from(new Set(projects.flatMap((p) => p.tech))).filter((t) => !t.includes('PLACEHOLDER'));
+const ALL_TECH = Array.from(new Set(projects.flatMap((p) => p.tech)));
 
 export default function ProjectsContent() {
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<string>('All');
   const [active, setActive] = useState<Project | null>(null);
+  const closeModal = useCallback(() => setActive(null), []);
 
   const filtered = useMemo(() => {
     return projects.filter((p) => {
@@ -35,6 +36,7 @@ export default function ProjectsContent() {
           <div className="relative flex-1">
             <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
             <input
+              aria-label="Search projects"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search projects..."
@@ -57,7 +59,7 @@ export default function ProjectsContent() {
         </div>
 
         {filtered.length === 0 ? (
-          <p className="font-mono text-sm text-muted">No projects match that search.</p>
+          <div className="card-surface p-8 text-center"><p className="font-mono text-sm text-muted">No projects match the current search and filters.</p><button type="button" onClick={() => { setQuery(''); setFilter('All'); }} className="focus-ring mt-4 rounded-full border border-edge px-4 py-2 font-mono text-xs text-ink hover:border-amber">Clear filters</button></div>
         ) : (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {filtered.map((p, i) => (
@@ -67,7 +69,7 @@ export default function ProjectsContent() {
         )}
       </div>
 
-      <ProjectModal project={active} onClose={() => setActive(null)} />
+      <ProjectModal project={active} onClose={closeModal} />
     </div>
   );
 }

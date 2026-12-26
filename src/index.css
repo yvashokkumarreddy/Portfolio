@@ -39,6 +39,8 @@ body {
 
 .container-x { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
 
+.skip-link { @apply fixed left-4 top-4 z-[110] -translate-y-20 rounded-lg bg-amber px-4 py-3 font-mono text-sm font-semibold text-base focus:translate-y-0; }
+
 .eyebrow {
   @apply font-mono text-xs uppercase tracking-[0.2em] text-amber inline-flex items-center gap-2;
 }
