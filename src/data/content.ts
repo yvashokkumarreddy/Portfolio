@@ -18,7 +18,7 @@ export const personal = {
   email: 'venkataashokkumarreddy.y@gmail.com',
   phone: '+91 8179337134',
   location: 'Bengaluru, Karnataka, India',
-  availability: 'Open to full-time Software Engineering and Full Stack Developer roles,',
+  availability: 'Open to full-time Software Engineering and Full Stack Developer Roles',
   resumeFileName: 'PLACEHOLDER — add your real resume PDF to /public/resume.pdf',
 };
 
