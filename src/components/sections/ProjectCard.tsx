@@ -3,7 +3,6 @@ import { ExternalLink, ArrowUpRight } from 'lucide-react';
 import { GithubIcon } from '../ui/BrandIcons';
 import type { Project } from '../../data/content';
 import Badge from '../ui/Badge';
-import PlaceholderFlag from '../ui/PlaceholderFlag';
 // import grozaar from '../../../public/projects/grozaar.png'
 
 export default function ProjectCard({ project, onOpen, index }: { project: Project; onOpen: () => void; index: number }) {
@@ -16,20 +15,14 @@ export default function ProjectCard({ project, onOpen, index }: { project: Proje
       className="card-surface group flex flex-col overflow-hidden"
     >
       <div className="relative flex aspect-video items-center justify-center border-b border-edge bg-gradient-to-br from-surface to-base">
-        <div className="text-center">
-          <img src={project.imgUrl} />
-        </div>
-        {project.isPlaceholder && (
-          <span className="absolute top-3 left-3">
-            <Badge tone="amber">needs details</Badge>
-          </span>
-        )}
+        {project.imgUrl ? <img src={project.imgUrl} alt={`${project.name} project screenshot`} width="1200" height="675" loading="lazy" className="h-full w-full object-cover" /> : <div className="px-5 text-center"><p className="font-display text-xl font-semibold text-ink">{project.name}</p><p className="mt-2 font-mono text-xs text-muted">Screenshot unavailable</p></div>}
       </div>
 
       <div className="flex flex-1 flex-col p-6">
         <h3 className="font-display text-lg font-semibold text-ink">{project.name}</h3>
+        <p className="mb-2 font-mono text-[11px] text-muted">{project.status}</p>
         <p className="text-sm text-amber mb-3">
-          {project.tagline} <PlaceholderFlag text={project.tagline} />
+          {project.tagline}
         </p>
         <p className="text-sm text-muted leading-relaxed mb-4 line-clamp-3">{project.description}</p>
 
@@ -49,10 +42,10 @@ export default function ProjectCard({ project, onOpen, index }: { project: Proje
           <div className="flex items-center gap-3">
             {project.githubUrl && (
               <a
-                href={project.githubUrl.includes('PLACEHOLDER') ? '#' : project.githubUrl}
+                href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="GitHub repository"
+                aria-label={`${project.name} source code`}
                 className="focus-ring text-muted hover:text-ink transition-colors"
               >
                 <GithubIcon size={16} />
@@ -60,16 +53,17 @@ export default function ProjectCard({ project, onOpen, index }: { project: Proje
             )}
             {project.liveUrl && (
               <a
-                href={project.liveUrl.includes('PLACEHOLDER') ? '#' : project.liveUrl}
+                href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Live demo"
+                aria-label={`${project.name} live demo`}
                 className="focus-ring text-muted hover:text-ink transition-colors"
               >
                 <ExternalLink size={16} />
               </a>
             )}
           </div>
+          <span className="sr-only">Status: {project.status}</span>
         </div>
       </div>
     </motion.div>

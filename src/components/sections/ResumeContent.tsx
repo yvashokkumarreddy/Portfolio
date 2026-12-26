@@ -3,20 +3,21 @@ import SectionHeading from '../ui/SectionHeading';
 import Button from '../ui/Button';
 import Badge from '../ui/Badge';
 // import PlaceholderFlag from '../ui/PlaceholderFlag';
-import { skills, experience, education } from '../../data/content';
+import { skills, experience, education, personal, summary } from '../../data/content';
 
 export default function ResumeContent() {
   return (
     <div className="section-pad">
       <div className="container-x">
         <SectionHeading endpoint="GET /resume" title="Resume" description="Download the full PDF or skim the summary below." />
+        <p className="mb-8 max-w-3xl text-muted leading-relaxed">{summary.resume}</p>
 
         <div className="mb-10 flex flex-wrap gap-4">
-          <Button as="a" href="/resume.pdf" target="_blank" variant="primary" icon={<Download size={16} />}>
-            Download PDF
+          <Button as="a" href={`/${personal.resumeFileName}`} download={personal.resumeFileName} variant="primary" icon={<Download size={16} />}>
+            Download Resume
           </Button>
-          <Button as="a" href="/resume.pdf" target="_blank" variant="secondary" icon={<Eye size={16} />}>
-            Preview
+          <Button as="a" href={`/${personal.resumeFileName}`} target="_blank" variant="secondary" icon={<Eye size={16} />}>
+            Preview Resume
           </Button>
           
         </div>

@@ -8,6 +8,7 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   as?: 'button' | 'a';
   href?: string;
   target?: string;
+  download?: string | boolean;
 }
 
 const styles = {
@@ -24,6 +25,7 @@ export default function Button({
   as = 'button',
   href,
   target,
+  download,
   ...props
 }: ButtonProps) {
   const classes = `focus-ring inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-mono text-sm font-medium tracking-tight transition-all duration-200 active:scale-[0.97] ${styles[variant]} ${className}`;
@@ -33,6 +35,7 @@ export default function Button({
       <motion.a
         href={href}
         target={target}
+        download={download}
         rel={target === '_blank' ? 'noopener noreferrer' : undefined}
         className={classes}
         whileHover={{ y: -2 }}

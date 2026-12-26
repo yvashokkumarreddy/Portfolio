@@ -32,7 +32,7 @@ export default function Footer() {
         </div>
 
         <p className="font-mono text-xs text-muted">
-          &copy; {new Date().getFullYear()} {personal.name.includes('PLACEHOLDER') ? 'Your Name' : personal.name}
+          &copy; {new Date().getFullYear()} {personal.name}
         </p>
       </div>
     </footer>

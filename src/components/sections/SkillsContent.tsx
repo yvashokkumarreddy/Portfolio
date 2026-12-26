@@ -1,5 +1,4 @@
-import { motion } from 'framer-motion';
-import SectionHeading from '../ui/SectionHeading';
+﻿import SectionHeading from '../ui/SectionHeading';
 import { skills } from '../../data/content';
 
 export default function SkillsContent() {
@@ -9,30 +8,16 @@ export default function SkillsContent() {
         <SectionHeading
           endpoint="GET /skills"
           title="Technical toolkit"
-          description="Grouped by layer of the stack — from the interface down to the database."
+          description="A backend-first toolkit within a balanced full-stack profile, grouped by the work and technologies I have used."
         />
 
-        <div className="grid gap-8 md:grid-cols-2">
-          {skills.map((cat, ci) => (
-            <div key={cat.category} className="card-surface p-6">
-              <h3 className="font-display text-lg font-semibold text-ink mb-5">{cat.category}</h3>
-              <div className="space-y-4">
-                {cat.items.map((item, i) => (
-                  <div key={item.name}>
-                    <div className="flex justify-between mb-1.5">
-                      <span className="font-mono text-sm text-ink">{item.name}</span>
-                      <span className="font-mono text-xs text-muted">{item.level}%</span>
-                    </div>
-                    <div className="h-1.5 w-full rounded-full bg-edge/60 overflow-hidden">
-                      <motion.div
-                        initial={{ width: 0 }}
-                        whileInView={{ width: `${item.level}%` }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.8, delay: ci * 0.05 + i * 0.05, ease: 'easeOut' }}
-                        className="h-full rounded-full bg-gradient-to-r from-amber to-mint"
-                      />
-                    </div>
-                  </div>
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {skills.map((cat, index) => (
+            <div key={cat.category} className={`card-surface p-6 ${index === 0 ? 'border-amber/50 bg-amber/5 shadow-[0_0_0_1px_rgba(242,184,75,0.16)]' : ''}`}>
+              <h3 className={`font-display text-lg font-semibold mb-5 ${index === 0 ? 'text-amber' : 'text-ink'}`}>{cat.category}</h3>
+              <div className="flex flex-wrap gap-2">
+                {cat.items.map((item) => (
+                  <span key={item.name} className="rounded-full border border-edge bg-base/40 px-3 py-1.5 font-mono text-xs text-ink">{item.name}</span>
                 ))}
               </div>
             </div>
@@ -42,3 +27,4 @@ export default function SkillsContent() {
     </div>
   );
 }
+

@@ -11,7 +11,7 @@ export default function ExperienceContent() {
         <SectionHeading
           endpoint="GET /experience"
           title="Where I've worked"
-          description="Hands-on experience shipping backend features in a real team workflow."
+          description="13 months of internship experience across full-stack development and backend engineering."
         />
 
         <div className="space-y-8">

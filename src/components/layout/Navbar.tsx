@@ -34,7 +34,7 @@ export default function Navbar({ onOpenPalette }: { onOpenPalette: () => void })
     >
       <nav className="container-x flex h-16 items-center justify-between">
         <NavLink to="/" className="font-display text-lg font-semibold tracking-tight text-ink focus-ring rounded">
-          <span className="text-amber">&#123;</span> dev.portfolio <span className="text-amber">&#125;</span>
+          <span className="text-amber">&#123;</span> BuildWithAshok <span className="text-amber">&#125;</span>
         </NavLink>
 
         <div className="hidden lg:flex items-center gap-1">
