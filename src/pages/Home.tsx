@@ -5,7 +5,7 @@ import Hero from '../components/sections/Hero';
 import AchievementCounters from '../components/sections/AchievementCounters';
 import ProjectCard from '../components/sections/ProjectCard';
 import ProjectModal from '../components/sections/ProjectModal';
-import TestimonialsContent from '../components/sections/TestimonialsContent';
+// import TestimonialsContent from '../components/sections/TestimonialsContent';
 import FAQContent from '../components/sections/FAQContent';
 import SectionHeading from '../components/ui/SectionHeading';
 import Button from '../components/ui/Button';
@@ -15,7 +15,7 @@ import { useState } from 'react';
 import AboutContent from '../components/sections/AboutContent';
 import SkillsContent from '../components/sections/SkillsContent';
 import ExperienceContent from '../components/sections/ExperienceContent';
-import CertificationsContent from '../components/sections/CertificationsContent';
+// import CertificationsContent from '../components/sections/CertificationsContent';
 import ResumeContent from '../components/sections/ResumeContent';
 
 export default function Home() {
